@@ -1,9 +1,2 @@
 # Ignorišemo fajl sa osetljivim informacijama i tajnama
-/ .env
-
-# Detalji vaše PostgreSQL konekcije
-PG_USER=postgres
-PG_HOST=localhost
-PG_DATABASE=capstone
-PG_PASSWORD=Jabuka123
-PG_PORT=5432
+.env
