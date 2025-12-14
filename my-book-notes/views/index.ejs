@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <%- include('partials/header.ejs') %>
+    <title>Moje Beleške o Knjigama</title>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Moje Beleške o Knjigama</h1>
+        
+        <% if (locals.error) { %>
+            <div class="alert alert-danger"><%= locals.error %></div>
+        <% } %>
+
+        <div class="actions">
+            <a href="/new" class="btn btn-primary">➕ Dodaj Novu Knjigu</a>
+            <div class="sort-options">
+                **Sortiraj po:**
+                <a href="/?sort=recency" class="<%= currentSort === 'recency' ? 'active' : '' %>">Najnovije</a> |
+                <a href="/?sort=rating" class="<%= currentSort === 'rating' ? 'active' : '' %>">Oceni</a> |
+                <a href="/?sort=title" class="<%= currentSort === 'title' ? 'active' : '' %>">Naslovu</a>
+            </div>
+        </div>
+
+        <% if (books.length === 0) { %>
+            <div class="no-books">
+                <p>Još uvek nema knjiga u bazi. Dodajte prvu belešku!</p>
+            </div>
+        <% } %>
+
+        <div class="book-list">
+            <% books.forEach(book => { %>
+                <div class="book-card">
+                    <img 
+                        src="<%= book.coverUrl %>" 
+                        alt="Korice knjige <%= book.title %>" 
+                        onerror="this.onerror=null;this.src='/images/placeholder.jpg';" 
+                        class="book-cover"
+                    />
+                    <div class="book-details">
+                        <h2><%= book.title %></h2>
+                        <p class="author">Autor: **<%= book.author %>**</p>
+                        <p class="rating">⭐️ Ocena: **<%= book.my_rating %>/5**</p>
+                        <p class="date">Pročitano: **<%= new Date(book.date_read).toLocaleDateString('sr-RS') %>**</p>
+                        <hr>
+                        <p class="notes">
+                            **Beleške:** <%= book.my_notes.length > 250 ? book.my_notes.substring(0, 250) + '...' : book.my_notes %>
+                        </p>
+                        <div class="card-actions">
+                            <a href="/edit/<%= book.id %>" class="btn btn-secondary">✏️ Uredi</a>
+                            <form action="/delete/<%= book.id %>" method="POST" style="display: inline;" onsubmit="return confirm('Da li ste sigurni da želite da obrišete ovu belešku?');">
+                                <button type="submit" class="btn btn-danger">🗑️ Obriši</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+    </div>
+</body>
+</html>

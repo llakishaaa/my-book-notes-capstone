@@ -1,0 +1,191 @@
+/* public/styles/main.css */
+
+/* --- Osnovni Reset i Fontovi --- */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    background-color: #f7f7f7;
+    color: #333;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+h1 {
+    color: #0077b6; /* Plava boja za naslov */
+    border-bottom: 2px solid #0077b6;
+    padding-bottom: 10px;
+    margin-bottom: 30px;
+}
+
+/* --- Dugmad i Linkovi --- */
+.btn {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+    transition: background-color 0.3s;
+    margin: 5px 5px 5px 0;
+}
+
+.btn-primary {
+    background-color: #0077b6;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #005f92;
+}
+
+.btn-secondary {
+    background-color: #ccc;
+    color: #333;
+}
+
+.btn-secondary:hover {
+    background-color: #bbb;
+}
+
+.btn-danger {
+    background-color: #dc3545;
+    color: white;
+}
+
+.btn-danger:hover {
+    background-color: #c82333;
+}
+
+/* --- Sekcija Akcija i Sortiranja --- */
+.actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding: 10px;
+    background-color: #e9ecef;
+    border-radius: 5px;
+}
+
+.sort-options a {
+    color: #0077b6;
+    text-decoration: none;
+    margin-left: 10px;
+    padding: 5px 8px;
+    border-radius: 3px;
+    transition: background-color 0.2s;
+}
+
+.sort-options a:hover {
+    background-color: #d0e7f7;
+}
+
+.sort-options a.active {
+    background-color: #0077b6;
+    color: white;
+}
+
+/* --- Lista Knjiga (Kartice) --- */
+.book-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.book-card {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    display: flex;
+}
+
+.book-cover {
+    width: 120px; /* Fiksna širina za korice */
+    height: 180px; /* Fiksna visina za korice */
+    object-fit: cover; /* Održava proporcije */
+    flex-shrink: 0;
+}
+
+.book-details {
+    padding: 15px;
+    flex-grow: 1;
+}
+
+.book-details h2 {
+    margin-top: 0;
+    font-size: 1.2em;
+    color: #333;
+}
+
+.book-details p {
+    margin: 5px 0;
+    font-size: 0.9em;
+}
+
+.author {
+    font-style: italic;
+    color: #555;
+}
+
+.rating {
+    font-weight: bold;
+    color: #ffc107; /* Žuta za zvezdice */
+}
+
+/* --- Forma za Dodavanje/Ažuriranje --- */
+.form-container {
+    max-width: 600px;
+    padding: 30px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.book-form label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.book-form input[type="text"],
+.book-form input[type="number"],
+.book-form input[type="date"],
+.book-form textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box; /* Da padding ne menja širinu */
+}
+
+.book-form textarea {
+    resize: vertical;
+}
+
+.form-submit {
+    margin-top: 20px;
+    width: 100%;
+}
+
+.required {
+    color: #dc3545;
+}
+
+.alert-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+}

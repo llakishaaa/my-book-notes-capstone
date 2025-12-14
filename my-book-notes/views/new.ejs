@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <%- include('partials/header.ejs') %>
+    <title><%= heading %></title>
+</head>
+<body>
+    <div class="container form-container">
+        <h1><%= heading %></h1>
+        
+        <% if (locals.error) { %>
+            <div class="alert alert-danger"><%= locals.error %></div>
+        <% } %>
+
+        <form action="/<%= locals.book && book.id ? 'update/' + book.id : '' %>" method="POST" class="book-form">
+            
+            <label for="title">Naslov: <span class="required">*</span></label>
+            <input type="text" id="title" name="title" value="<%= locals.book.title || '' %>" required>
+
+            <label for="author">Autor: <span class="required">*</span></label>
+            <input type="text" id="author" name="author" value="<%= locals.book.author || '' %>" required>
+
+            <label for="my_rating">Ocena (1-5): <span class="required">*</span></label>
+            <input type="number" id="my_rating" name="my_rating" min="1" max="5" value="<%= locals.book.my_rating || '' %>" required>
+            
+            <label for="date_read">Datum Čitanja: <span class="required">*</span></label>
+            <input type="date" id="date_read" name="date_read" value="<%= locals.book.date_read || '' %>" required>
+
+            <label for="isbn">ISBN (Opciono, za tačnije korice):</label>
+            <input type="text" id="isbn" name="isbn" value="<%= locals.book.isbn || '' %>">
+
+            <label for="openlibrary_id">Open Library ID (OLID - Opciono, za korice):</label>
+            <input type="text" id="openlibrary_id" name="openlibrary_id" value="<%= locals.book.openlibrary_id || '' %>">
+
+            <label for="my_notes">Beleške: <span class="required">*</span></label>
+            <textarea id="my_notes" name="my_notes" rows="10" required><%= locals.book.my_notes || '' %></textarea>
+
+            <button type="submit" class="btn btn-primary form-submit"><%= submit %></button>
+        </form>
+        <a href="/" class="btn btn-secondary back-link">← Nazad na listu</a>
+    </div>
+</body>
+</html>
